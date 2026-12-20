@@ -1,7 +1,7 @@
 const graphs = (() => {
   const colors = {
-    ink: "#152a43", muted: "#495e72", grid: "#dce6ee", axis: "#8ca5b6",
-    blue: "#205b87", teal: "#176861", gold: "#bd7600",
+    ink: "#30242d", muted: "#695565", grid: "#e9dce4", axis: "#a68a9b",
+    accent: "#741b47", teal: "#21695f", gold: "#a56312",
   };
 
   const phaseEdges = {
@@ -158,8 +158,8 @@ const graphs = (() => {
     }
     if (marked) graph.line(marked, colors.teal, 5);
     if (readings.length) {
-      graph.line(readings, colors.blue, 3);
-      readings.forEach(([time, temp]) => graph.dot(time, temp, colors.blue, 5));
+      graph.line(readings, colors.accent, 3);
+      readings.forEach(([time, temp]) => graph.dot(time, temp, colors.accent, 5));
     }
     if (marker !== null || marked) {
       model.slice(1).forEach(([endTime, endTemp], index) => {
@@ -178,11 +178,11 @@ const graphs = (() => {
     if (!graph) return;
     if (reveal) {
       graph.polygon([[0, 0], [120, 0], [120, 112], [30, 40], [0, 9]], "#f7ecd7");
-      graph.polygon([[0, 9], [30, 40], [55, 150], [0, 150]], "#dfebf6");
+      graph.polygon([[0, 9], [30, 40], [55, 150], [0, 150]], "#f3dfeb");
       graph.polygon([[30, 40], [55, 150], [120, 150], [120, 112]], "#dcefed");
     }
     graph.axes(20, 25, "Temperature (°C)", "Pressure (kPa)");
-    Object.values(phaseEdges).forEach(edge => graph.line(edge, colors.blue, 2.5));
+    Object.values(phaseEdges).forEach(edge => graph.line(edge, colors.accent, 2.5));
     if (reveal) {
       graph.text("Solid", graph.x(16), graph.y(113), { weight: "750" });
       graph.text("Liquid", graph.x(82), graph.y(131), { weight: "750" });
@@ -191,7 +191,7 @@ const graphs = (() => {
     graph.line([[0, pressure], [120, pressure]], colors.teal, 1.5, [5, 5]);
     if (anchor !== temperature) {
       graph.line([[anchor, pressure], [temperature, pressure]], colors.teal, 3);
-      graph.dot(anchor, pressure, "#668091", 5);
+      graph.dot(anchor, pressure, "#987589", 5);
     }
     graph.dot(temperature, pressure, colors.teal, 8);
   }
@@ -200,7 +200,7 @@ const graphs = (() => {
     const graph = setup(canvas, [10, 70], [10, 90]);
     if (!graph) return;
     graph.axes(10, 10, "Temperature (°C)", "Solubility (g R / 100 g water)");
-    graph.line([[10, 20], [70, 80]], colors.blue, 3);
+    graph.line([[10, 20], [70, 80]], colors.accent, 3);
     graph.text("Solute R", graph.x(57), graph.y(72) - 13, { weight: "750" });
     const limit = temperature + 10;
     graph.line([[temperature, 10], [temperature, limit]], colors.teal, 1.5, [5, 5]);

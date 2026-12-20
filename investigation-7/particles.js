@@ -1,5 +1,5 @@
 const particles = (() => {
-  const colors = { solid: "#246087", liquid: "#168071", gas: "#ac6300" };
+  const colors = { solid: "#741b47", liquid: "#21695f", gas: "#a56312" };
 
   function create(canvas) {
     const ctx = canvas.getContext("2d");
@@ -36,9 +36,9 @@ const particles = (() => {
       const edge = 10;
       const boxW = width - edge * 2;
       const boxH = height - edge * 2;
-      ctx.fillStyle = "#eef4f8";
+      ctx.fillStyle = "#f9eff4";
       ctx.fillRect(edge, edge, boxW, boxH);
-      ctx.strokeStyle = "#bbcfdf";
+      ctx.strokeStyle = "#dec6d4";
       ctx.strokeRect(edge, edge, boxW, boxH);
       const radius = Math.max(2.6, Math.min(5.4, boxW * .024, boxH * .045));
 

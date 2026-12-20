@@ -1,9 +1,10 @@
 // Schematic classroom models. Particle sizes and distances are illustrative.
 const diagrams = (() => {
-  const ink = "#152a43";
-  const blue = "#246087";
-  const teal = "#176861";
-  const gold = "#bd7600";
+  const ink = "#30242d";
+  const accent = "#741b47";
+  const waterBlue = "#246087";
+  const teal = "#21695f";
+  const gold = "#a56312";
 
   function prepare(canvas) {
     const { width, height } = canvas.getBoundingClientRect();
@@ -59,11 +60,11 @@ const diagrams = (() => {
       ];
       ["Solid", "Liquid", "Gas"].forEach((name, i) => {
         const left = gap + i * (boxWidth + gap);
-        ctx.fillStyle = "#e8f1f8";
+        ctx.fillStyle = "#f7eaf0";
         ctx.fillRect(left, 14, boxWidth, boxHeight);
-        ctx.strokeStyle = blue;
+        ctx.strokeStyle = accent;
         ctx.strokeRect(left, 14, boxWidth, boxHeight);
-        arrangements[i].forEach(([x, y]) => circle(ctx, left + x * boxWidth, 14 + y * boxHeight, radius, blue));
+        arrangements[i].forEach(([x, y]) => circle(ctx, left + x * boxWidth, 14 + y * boxHeight, radius, accent));
         ctx.font = "700 13px system-ui";
         ctx.textAlign = "center";
         ctx.fillStyle = ink;
@@ -83,7 +84,7 @@ const diagrams = (() => {
       ctx.lineTo(left, bottom);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = blue;
+      ctx.strokeStyle = accent;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(left, top);
@@ -137,16 +138,16 @@ const diagrams = (() => {
         const center = width * (i ? .75 : .25);
         const left = center - chamberWidth / 2;
         const plunger = base - chamberHeight * scale;
-        ctx.fillStyle = "#e8f1f8";
+        ctx.fillStyle = "#f7eaf0";
         ctx.fillRect(left, plunger, chamberWidth, base - plunger);
-        ctx.strokeStyle = blue;
+        ctx.strokeStyle = accent;
         ctx.lineWidth = 2;
         ctx.strokeRect(left, base - chamberHeight, chamberWidth, chamberHeight);
         ctx.fillStyle = ink;
         ctx.fillRect(left, plunger - 4, chamberWidth, 8);
         ctx.fillRect(center - 3, 28, 6, plunger - 28);
         ctx.fillRect(center - 22, 24, 44, 5);
-        for (const [x, y] of positions) circle(ctx, left + x * chamberWidth, plunger + 6 + y * (base - plunger - 12), initialRadius * scale, blue);
+        for (const [x, y] of positions) circle(ctx, left + x * chamberWidth, plunger + 6 + y * (base - plunger - 12), initialRadius * scale, accent);
         ctx.textAlign = "center";
         ctx.font = "700 13px system-ui";
         ctx.fillStyle = ink;
@@ -163,7 +164,7 @@ const diagrams = (() => {
         for (let col = 0; col < 4; col++) {
           const ion = type === "ionic" && (row + col) % 2;
           const label = type === "steel" ? "Fe" : ion ? "−" : "+";
-          circle(ctx, x(col), y(row), radius, ion ? gold : blue, label);
+          circle(ctx, x(col), y(row), radius, ion ? gold : accent, label);
         }
       }
       if (type === "metal") {
@@ -182,7 +183,7 @@ const diagrams = (() => {
         for (let col = 0; col < 3; col++) {
           const mx = width * (.19 + col * .30);
           const my = height * (.29 + row * .42);
-          circle(ctx, mx - radius * .57, my, radius * .85, blue);
+          circle(ctx, mx - radius * .57, my, radius * .85, accent);
           circle(ctx, mx + radius * .65, my, radius * .63, teal);
           if (col < 2) {
             ctx.beginPath();
@@ -201,7 +202,7 @@ const diagrams = (() => {
     const waterRadius = Math.min(width / 15, height / 12, 18);
     ctx.fillStyle = "#dfedf8";
     ctx.fillRect(0, height * .23, width, height * .77);
-    ctx.strokeStyle = blue;
+    ctx.strokeStyle = waterBlue;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, height * .23);
@@ -209,7 +210,7 @@ const diagrams = (() => {
     ctx.stroke();
     for (let row = 0; row < 3; row++) {
       for (let col = 0; col < 5; col++) {
-        circle(ctx, width * (.12 + .19 * col), height * (.29 + .27 * row), waterRadius, blue);
+        circle(ctx, width * (.12 + .19 * col), height * (.29 + .27 * row), waterRadius, waterBlue);
       }
     }
     const center = width * .5;
@@ -245,15 +246,15 @@ const diagrams = (() => {
         ctx.fillStyle = teal;
         ctx.fillText(`${pressures[index]} kPa`, left, 48);
       }
-      ctx.fillStyle = "#e8f1f8";
+      ctx.fillStyle = "#f7eaf0";
       ctx.fillRect(left, top, boxWidth, boxHeight);
-      ctx.strokeStyle = blue;
+      ctx.strokeStyle = accent;
       ctx.lineWidth = 2;
       ctx.strokeRect(left, top, boxWidth, boxHeight);
       positions.forEach(([px, py], i) => {
         const cx = left + 2 * radius + px * (boxWidth - 4 * radius);
         const cy = top + boxHeight * py;
-        circle(ctx, cx, cy, radius, blue);
+        circle(ctx, cx, cy, radius, accent);
         arrow(ctx, cx, cy, Math.cos(i * 2.4) * radius * 1.9, Math.sin(i * 2.4) * radius * 1.9);
       });
     }
