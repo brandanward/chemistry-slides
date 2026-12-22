@@ -313,6 +313,7 @@ a.experience-card .experience-status {
 /* The semester landing page keeps the school palette; its Investigation 7 card uses the lesson accent. */
 body.semester-menu { --accent: #0f2854; --paper: #f3f7fa; }
 .semester-menu .investigation-7-card { --accent: #741b47; }
+.semester-menu .investigation-8-card { --accent: #b45f06; --accent-soft: #fff2e2; --accent-soft-hover: #f6e0c6; --accent-border: #e5b783; }
 
 /* Presenter tools are shared by every experience. */
 .top-actions { flex-wrap: wrap; justify-content: flex-end; }

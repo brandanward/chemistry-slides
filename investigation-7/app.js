@@ -728,6 +728,7 @@
   }
 
   function addTable(section, slide) {
+    section.classList.add("table-slide");
     const content = el("div", "lesson-content");
     const wrapper = el("div", "lesson-table-wrap");
     const { table, body } = makeTable(slide.columns);
@@ -868,6 +869,7 @@
     live: addLive, model: addModel, phase: addPhase, simulation: addSimulation, visual: addVisual,
     cards: addCards, table: addTable, compression: addCompression, trials: addTrials, solubility: addSolubility,
     "pressure-factors": addPressureFactors, vocabulary: addVocabulary,
+    quantity: (section, slide) => quantityTools.render(section, slide, { el, button, appendActivity }),
   };
   const menuButtons = [];
   const sections = lesson.slides.map((slide, index) => {

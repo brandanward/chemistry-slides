@@ -1,0 +1,149 @@
+/* Investigation 8 uses a burnt orange classroom accent. */
+:root {
+  --accent: #b45f06;
+  --accent-hover: #8a4703;
+  --accent-soft: #fff2e2;
+  --accent-soft-hover: #f6e0c6;
+  --accent-border: #e5b783;
+  --on-accent-muted: #fff5e8;
+  --ink: #3b2b20;
+  --muted: #735b48;
+  --line: #ead8c4;
+  --field-line: #bd9e7e;
+  --paper: #fffbf5;
+  --focus: #b45f06;
+  --shadow: #5f360f30;
+}
+.quantity-model {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(14px, 2vw, 22px);
+}
+.quantity-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+.quantity-field {
+  flex: 1 1 140px;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.quantity-field input, .quantity-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--field-line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--white);
+}
+.quantity-display { margin: 14px 0; }
+.quantity-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0;
+}
+.quantity-node, .quantity-arrow {
+  font-size: clamp(1.05rem, 2vw, 1.6rem);
+  font-weight: 750;
+  color: var(--accent);
+}
+.quantity-node {
+  padding: 10px 16px;
+  border: 1px solid var(--accent-border);
+  border-radius: 9px;
+  background: var(--accent-soft);
+}
+.quantity-formula {
+  text-align: center;
+  color: var(--accent);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+.quantity-result {
+  margin-top: 12px;
+  border-radius: 7px;
+  padding: 12px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.quantity-result p { margin: 0; font-weight: 650; font-size: clamp(1rem, 1.6vw, 1.3rem); line-height: 1.5; }
+.quantity-result .lesson-table { background: white; }
+.quantity-result .lesson-table th, .quantity-result .lesson-table td { padding: 6px 10px; }
+.composition-bar {
+  display: flex;
+  height: 38px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+.composition-bar span {
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 700;
+  font-size: .9rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.quantity-vessels { display: flex; gap: 28px; justify-content: center; align-items: end; margin: 8px auto 12px; }
+.quantity-vessel { width: min(40%, 190px); margin: 0; text-align: center; font-weight: 650; }
+.vessel-container {
+  height: clamp(110px, 20dvh, 190px);
+  position: relative;
+  border: solid #a88a6e;
+  border-width: 0 3px 3px;
+  border-radius: 0 0 14px 14px;
+  background: repeating-linear-gradient(to top, transparent 0 24%, #d5b48d30 24% 25%);
+  overflow: hidden;
+}
+.vessel-fill { position: absolute; bottom: 0; width: 100%; min-height: 1px; background: #f4d8af; border-top: 2px solid #c68c46; }
+.solute-dot {
+  position: absolute;
+  width: clamp(5px, 1vw, 12px);
+  height: clamp(5px, 1vw, 12px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #b45f06;
+}
+.quantity-vessel figcaption { margin-top: 6px; font-size: .95rem; }
+@media (min-width: 901px) {
+  .quantity-slide .lesson-content, .quantity-slide .timed-layout,
+  .table-slide .lesson-content, .table-slide .timed-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px 22px;
+  }
+  .quantity-slide .quantity-model, .table-slide .lesson-content > .lesson-table-wrap,
+  .table-slide .timed-layout .lesson-table-wrap { grid-column: 1; grid-row: 1 / span 3; }
+  .quantity-slide .prompt-panel, .table-slide .prompt-panel { grid-column: 2; grid-row: 1; }
+  .quantity-slide .reveal-wrap, .table-slide .reveal-wrap { grid-column: 2; }
+  .quantity-slide .timed-layout .lesson-content, .table-slide .timed-layout .lesson-content { display: contents; }
+  .quantity-slide .timed-layout .slide-timer, .table-slide .timed-layout .slide-timer { grid-column: 2; grid-row: 2; }
+  .quantity-slide .timed-layout .reveal-wrap, .table-slide .timed-layout .reveal-wrap { grid-row: 3; }
+  .quantity-slide .prompt-text, .table-slide .prompt-text { font-size: clamp(1.06rem, 1.65vw, 1.4rem); }
+  .quantity-slide .instruction, .table-slide .instruction { font-size: clamp(.95rem, 1.3vw, 1.12rem); }
+  .table-slide .lesson-table th, .table-slide .lesson-table td { padding: 9px 11px; }
+  .quantity-fields { gap: 9px; }
+  .quantity-field { flex-basis: 120px; }
+}
+@media (max-width: 760px) {
+  .quantity-field { flex-basis: 120px; }
+  .quantity-vessels { gap: 16px; }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .quantity-node, .quantity-arrow { font-size: 1.05rem; }
+  .quantity-node { padding: 9px 11px; }
+}
