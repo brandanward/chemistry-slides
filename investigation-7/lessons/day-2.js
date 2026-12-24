@@ -23,8 +23,8 @@ const lesson = {
       timerSeconds: 300,
       id: "warm-up", label: "Warm-up", kind: "opening", title: "How can a substance gain energy while its temperature stays the same?",
       mode: "Notebook",
-      prompt: "A sealed, rigid container cools overnight. What happens to the motion of the gas particles and to the pressure?",
-      instruction: "Use your textbook page 202 response. Leave it open for a stamp while you write.",
+      prompt: "A sealed, rigid container cools overnight. What happens to the motion of the gas particles and to the pressure? Explain using H1.",
+      instruction: "Copy the essential question into the notebook, then write your own response to the warm-up. Have H1 Gas pressure ready for the completion stamp.",
       reveal: "The particles move more slowly. They hit the walls less often and with less momentum per hit, so the pressure falls.",
     },
     {
@@ -36,12 +36,12 @@ const lesson = {
     {
       id: "live-curve", label: "Live data", kind: "live", title: "Build today’s heating curve",
       mode: "Notebook",
-      instruction: "Record one elapsed time, temperature, and observation while we add points.",
+      instruction: "In Heating curve and particle evidence, record elapsed time, temperature, and what you see happening to the ice about every two minutes. Enter the actual elapsed seconds in the graph. If the readings are noisy, identify which curve shows the model.",
     },
     {
       id: "model-curve", label: "Model curve", kind: "model", title: "Read the slope and the plateau",
       mode: "Notebook",
-      instruction: "Read the time (minutes) and temperature (°C) axes first. Trace A, B, and C. Energy enters throughout; label the phases, temperature, and average kinetic energy in each interval.",
+      instruction: "Read both axes. Use the slider and Show particles panel; compare early and late B. Label each interval with phase, temperature change, and average kinetic energy change.",
       reference: {
         label: "Compare with the energy-added graph",
         src: "assets/heating-energy.webp",
@@ -62,13 +62,6 @@ const lesson = {
       reveal: "Both snapshots are near 0°C. Average kinetic energy stays approximately constant. Added energy changes the arrangement and intermolecular interactions as more of the sample melts.",
     },
     {
-      id: "phase-transitions-video", label: "Video · Phase transitions and particle motion", kind: "video",
-      title: "Phase Transitions and Particle Motion",
-      mode: "Video and discussion",
-      driveVideoId: "1C7cbm0doARkHjM0iubApXoRVE4guGl5U",
-      instruction: "Watch for changes in how particles move or are arranged. Which part of our heating curve can the particle model help explain?",
-    },
-    {
       id: "plateau-evidence", label: "Read the evidence brief", kind: "prompt",
       title: "What does the flat interval tell us?",
       mode: "Notebook · read and mark",
@@ -86,7 +79,7 @@ const lesson = {
         { title: "Potential energy", text: "Energy associated with particle arrangements and interactions. Separating particles against attractive forces requires energy." },
         { title: "Phase boundary", text: "A line on a pressure–temperature diagram separating regions where different phases are stable." },
       ],
-      instruction: "Summarize each word in your own words. Rehearse: On the slope, ___ changes. On the plateau, ___ stays about the same while ___ changes.",
+      instruction: "Write each vocabulary term and its definition in your own words in the notebook. Include an example or unit where useful. Rehearse the difference between a slope and a plateau.",
     },
     {
       timerSeconds: 60,
@@ -135,6 +128,39 @@ const lesson = {
       reveal: "2. Liquid. 3. Liquid → gas (vaporization), fixed pressure. 4. Liquid → gas (vaporization), fixed temperature. Each path crosses the liquid–gas boundary.",
     },
     {
+      id: "synthesis", label: "Notebook wrap-up", kind: "prompt", title: "Return to our essential question",
+      mode: "Notebook",
+      prompt: "If two points in segment B have the same temperature, how can the states present be different?",
+      instruction: "Revise your original prediction. Keep your heating curve, two particle sketches, both independent graph traces, and one corrected answer.",
+    },
+    {
+      timerSeconds: 240,
+      id: "exit", label: "Exit ticket", kind: "prompt", title: "Explain a new plateau",
+      mode: "Exit slip",
+      prompt: "A pure solid receives energy for two minutes while it melts at 18°C. What happens to average kinetic energy, and what changes at the particle level?",
+      instruction: "Close your notebook and answer on an exit slip.",
+    },
+    {
+      id: "homework", label: "H2 Heating and cooling curves", kind: "prompt", title: "H2 Heating and cooling curves",
+      mode: "Homework · separate practice sheet",
+      prompt: "Read textbook p. 213, Energy and Phase Change. Complete the four graph questions on H2: plateau interval and duration, temperature change, particle explanation during freezing, and comparison of cooling slopes.",
+      instruction: "Bring H2 on Day 3 for the completion stamp. The regular lesson ends here. Use the optional extensions if time permits and open the flex sequence from the outline only if your class meets on January 19.",
+    },
+    {
+      id: "a2-extension", label: "Optional A2 · Graph transfer", kind: "prompt",
+      title: "Try a different cooling graph",
+      mode: "Optional extension · A2",
+      prompt: "Use the cooling graph on A2. Label the phase and average kinetic energy change in each interval, calculate the plateau duration, and explain why the sample loses energy during the plateau.",
+      instruction: "Compare the axes with a phase diagram. Work independently and check one answer with a partner. Use A2 on Day 2 or during January 19 graph review if time permits.",
+    },
+    {
+      id: "phase-transitions-video", label: "Video · Phase transitions and particle motion", kind: "video",
+      title: "Phase Transitions and Particle Motion",
+      mode: "Optional video and discussion",
+      driveVideoId: "1C7cbm0doARkHjM0iubApXoRVE4guGl5U",
+      instruction: "Watch for changes in how particles move or are arranged. Which part of our heating curve can the particle model help explain?",
+    },
+    {
       id: "evaporation", label: "Extension · Evaporation and condensation", kind: "visual", title: "Which molecules can escape?",
       mode: "Optional extension · Discuss",
       prompt: "Compare the shaded areas past the escape-energy line. Which sample has a greater fraction of molecules that can evaporate?",
@@ -146,7 +172,7 @@ const lesson = {
       },
     },
     {
-      id: "evaporative-cooling", label: "Extension · Evaporative Cooling", kind: "table", timerSeconds: 420,
+      id: "evaporative-cooling", label: "Optional A2B · Evaporative Cooling", kind: "table", timerSeconds: 420,
       title: "Why does a wet thermometer cool?",
       mode: "Optional data analysis · notebook",
       columns: ["Wrapping", "Start", "After 5 min", "After 10 min"],
@@ -156,7 +182,7 @@ const lesson = {
       reveal: "Ethanol cooled most, 7°C below dry. The dry control checks changes in room conditions. Energetic molecules escaping can lower the average kinetic energy of the remaining liquid. Energy enters the melting mixture; energy is transferred from the wet wrapping during cooling.",
     },
     {
-      id: "altitude", label: "Boiling at altitude", kind: "visual", title: "Where would an egg take longer to cook?",
+      id: "altitude", label: "Extension · Boiling at altitude", kind: "visual", title: "Where would an egg take longer to cook?",
       mode: "Extension · Discuss",
       prompt: "Both pots are boiling. One is high on a mountain, and one is near sea level. Which pot is cooler?",
       instruction: "Use the pressure and temperature labels to make your prediction.",
@@ -173,30 +199,11 @@ const lesson = {
       },
     },
     {
-      id: "synthesis", label: "Notebook wrap-up", kind: "prompt", title: "Return to our essential question",
-      mode: "Notebook",
-      prompt: "If two points in segment B have the same temperature, how can the states present be different?",
-      instruction: "Revise your original prediction. Keep your heating curve, two particle sketches, both independent graph traces, and one corrected answer.",
-    },
-    {
-      timerSeconds: 240,
-      id: "exit", label: "Exit ticket", kind: "prompt", title: "Explain a new plateau",
-      mode: "Exit slip",
-      prompt: "A pure solid receives energy for two minutes while it melts at 18°C. What happens to average kinetic energy, and what changes at the particle level?",
-      instruction: "Close your notebook and answer on an exit slip.",
-    },
-    {
-      id: "homework", label: "Textbook homework", kind: "prompt", title: "Textbook page 213",
-      mode: "Notebook",
-      prompt: "Read Energy and Phase Change and study the heating curve. Sketch one slope and one plateau. Label what changes and what stays about the same in each.",
-      instruction: "Keep the sketch in your notebook for a stamp at the start of the next class.",
-    },
-    {
       id: "flex-warm-up", label: "Jan 19 · Flex warm-up", kind: "opening", timerSeconds: 480,
       title: "How can we tell what a graph says about a change of state?",
       mode: "January 19 · Notebook",
       prompt: "A pure vapor stays at 9°C as it becomes a liquid. What changes about its particles? What stays about the same?",
-      instruction: "Open your notes and textbook p. 213 annotation. Write a prediction before sharing.",
+      instruction: "Copy the essential question on notebook page 8, January 19 — Graph review (if attending), and answer the warm-up. H2 is checked on Day 3. There is no new homework.",
       reveal: "Particles become closer together on average. Average kinetic energy stays approximately constant as the vapor condenses.",
     },
     {
@@ -220,7 +227,7 @@ const lesson = {
       reveal: "Path 1 is horizontal: solid → liquid (melting), fixed pressure. Path 2 is vertical: liquid → gas (vaporization), fixed temperature.",
     },
     {
-      id: "flex-whiteboard", label: "Jan 19 · Whiteboard graph check", kind: "prompt", timerSeconds: 660,
+      id: "flex-whiteboard", label: "Jan 19 · Whiteboard graph check", kind: "prompt", timerSeconds: 600,
       title: "Which direction will your arrow point?",
       mode: "January 19 · Whiteboard → notebook",
       prompt: "Sketch the axes and show a new constant-pressure warming path. How does a heating plateau differ from a phase boundary?",
@@ -228,7 +235,7 @@ const lesson = {
       reveal: "A constant-pressure path is horizontal on this phase diagram. A heating plateau shows near-constant temperature over time; a phase boundary shows conditions where phases coexist.",
     },
     {
-      id: "flex-exit", layout: "graph-practice", label: "Jan 19 · Flex exit ticket", kind: "prompt", timerSeconds: 420,
+      id: "flex-exit", layout: "graph-practice", label: "Jan 19 · Flex exit ticket", kind: "prompt", timerSeconds: 300,
       title: "Read a pressure change independently",
       mode: "January 19 · Exit slip",
       image: { src: "assets/notebook-phase-diagram.png", alt: "Model phase diagram with pressure on the vertical axis and temperature on the horizontal axis." },
@@ -240,9 +247,10 @@ const lesson = {
       title: "Extend the graph practice if the block continues",
       mode: "January 19 · Optional full B-day",
       cards: [
-        { title: "25 min · Corrections", text: "Revisit your cooling-curve practice. Check your graph marks and repair any answer about a plateau or phase boundary." },
+        { title: "25 min · A2 graph transfer", text: "Use the A2 cooling graph. Check your graph marks and repair an answer about a plateau or phase boundary." },
         { title: "20 min · Teach-back", text: "Choose a graph, explain its axes and a phase change to a partner, then switch roles." },
-        { title: "15 min · Review", text: "Finish notebook corrections, ask a question, and rehearse plateau, condensation, and phase boundary." },
+        { title: "10 min · Vocabulary review", text: "Finish notebook corrections, ask a question, and rehearse plateau, condensation, and phase boundary." },
+        { title: "5 min · Reset", text: "Put away materials and keep your revised graph reasoning in the notebook." },
       ],
       instruction: "Use the matching graph slides from the lesson outline. Keep your revised reasoning for the next checkpoint.",
     },

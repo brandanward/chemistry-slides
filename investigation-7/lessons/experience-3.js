@@ -15,8 +15,8 @@ const lesson = {
       id: "warm-up", label: "Warm-up", kind: "opening", timerSeconds: 300,
       title: "How can we use a material’s properties to infer what its particles are doing?",
       mode: "Notebook",
-      prompt: "A liquid freezes at 10°C for two minutes. What stays about the same, and what changes in the particle model?",
-      instruction: "Use your textbook page 213 annotation. Leave your work open for a stamp.",
+      prompt: "A liquid freezes at 10°C for two minutes. What stays about the same, and what changes in the particle model? Use H2.",
+      instruction: "Copy the essential question into the notebook, then write your own response to the warm-up. Have H2 Heating and cooling curves ready for the completion stamp.",
       reveal: "Average kinetic energy stays approximately constant. Particles become organized in the solid and vibrate near fixed positions.",
     },
     {
@@ -24,7 +24,7 @@ const lesson = {
       title: "Investigation 7 checkpoint",
       mode: "Independent quiz sheet",
       prompt: "Complete the five prompts on particle models, gas pressure, heating curves, and phase changes.",
-      instruction: "Use the separate quiz sheet. Submit your response before the demonstration begins.",
+      instruction: "Use the separate quiz sheet (6 points; 16 minutes). Notes closed. Submit before the demonstration begins.",
     },
     {
       id: "prediction", label: "Conductivity prediction", kind: "prompt", timerSeconds: 120,
@@ -109,7 +109,21 @@ const lesson = {
       instruction: "Use structure to support the melting-point reasoning on the next slide. Interpret each example under its stated conditions.",
     },
     {
-      id: "compound-sort", label: "Activity · Compound card sort", kind: "table", timerSeconds: 360,
+      id: "vocab", label: "Day 3 · Vocabulary", kind: "cards",
+      title: "Use the particle vocabulary accurately",
+      mode: "Notebook",
+      cards: [
+        { title: "Bulk property", text: "A measurable property of a sample large enough to observe." },
+        { title: "Conductivity", text: "Ability to carry electric current." },
+        { title: "Ionic lattice", text: "A repeating arrangement of positive and negative ions." },
+        { title: "Delocalized electron", text: "An electron that can move through a metal instead of staying with one atom." },
+      ],
+      prompt: "Write terms and meanings in your notebook, using the conductivity model as an example.",
+      instruction: "Write all four terms and definitions in your own words. Rehearse one sentence contrasting fixed ions and mobile electrons.",
+      reveal: "Bulk properties can be measured. Current requires charges that can move. Electrons are the mobile charge carriers in a solid metal.",
+    },
+    {
+      id: "compound-sort", label: "A3 · Compound Sorting and Property Matching", kind: "table", timerSeconds: 360,
       title: "Sort the eight compound cards",
       mode: "Team activity · cards → notebook",
       columns: ["Compound card", "Compound card"],
@@ -148,7 +162,14 @@ const lesson = {
       instruction: "Be ready for any team number to explain. Each student records the agreed claim and both temperatures.",
     },
     {
-      id: "transfer", label: "Independent comparison", kind: "prompt", timerSeconds: 180,
+      id: "bridge", label: "Continue to Experience 4", kind: "prompt",
+      title: "How does a solid carry electric current?",
+      mode: "Transition · Day 3 continues",
+      prompt: "Keep your labeled M/N sketches, two compound-card justifications, property matches, and the P/Q melting claim. Return to the copper and salt conductivity results next.",
+      instruction: "Choose Back to Experiences, then open Experience 4 for the independent property questions, Day 3 exit ticket, and H3.",
+    },
+    {
+      id: "transfer", label: "Extension · Independent comparison", kind: "prompt", timerSeconds: 180,
       title: "Transfer the reasoning to R and S",
       mode: "Notebook · extension",
       prompt: "Comparable molecular solids R and S melt at 52°C and 88°C. Which result supports stronger attractions? Give one condition to keep the same during testing.",
@@ -164,13 +185,6 @@ const lesson = {
       instruction: "Trace connected atoms in the diagram and compare with the molecular solid model.",
       reveal: "In a covalent network, covalent bonds connect many atoms into an extended structure. A molecular solid consists of separate molecules held together by intermolecular attractions.",
       reference: { label: "Carbon structure examples", src: "assets/s44-carbon-structures.webp", alt: "Three carbon structures: a three-dimensional network, layered sheets, and a spherical discrete molecule.", caption: "Compare diamond, graphite, and a fullerene molecule. Their different arrangements illustrate why bonding and structure matter when predicting properties." },
-    },
-    {
-      id: "bridge", label: "Continue to Experience 4", kind: "prompt",
-      title: "How does a solid carry electric current?",
-      mode: "Transition · Day 3 continues",
-      prompt: "Keep your labeled M/N sketches, two compound-card justifications, property matches, and the P/Q melting claim. Return to the copper and salt conductivity results next.",
-      instruction: "Tap Back to Experiences, then open Experience 4: Comparing Metals and Nonmetals. The Day 3 exit ticket and homework are at the end of Experience 4.",
     },
   ],
 };
