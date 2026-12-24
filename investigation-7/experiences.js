@@ -1,11 +1,11 @@
 // Set href to a relative presentation URL when an experience is ready.
 const experiences = [
-  { number: 1, title: "States of Matter", href: "experience-1.html" },
-  { number: 2, title: "Modeling Phase Changes", href: "experience-2.html" },
-  { number: 3, title: "Comparing Ionic and Molecular Compounds", href: "experience-3.html" },
-  { number: 4, title: "Comparing Metals and Nonmetals", href: "experience-4.html" },
-  { number: 5, title: "Water and Aqueous Systems", href: "experience-5.html" },
-  { number: 6, title: "Properties of Solutions", href: "experience-6.html" },
+  { number: 1, title: "States of Matter", href: "experience-1.html?v=847e4f200d05" },
+  { number: 2, title: "Modeling Phase Changes", href: "experience-2.html?v=847e4f200d05" },
+  { number: 3, title: "Comparing Ionic and Molecular Compounds", href: "experience-3.html?v=847e4f200d05" },
+  { number: 4, title: "Comparing Metals and Nonmetals", href: "experience-4.html?v=847e4f200d05" },
+  { number: 5, title: "Water and Aqueous Systems", href: "experience-5.html?v=847e4f200d05" },
+  { number: 6, title: "Properties of Solutions", href: "experience-6.html?v=847e4f200d05" },
 ];
 
 const experienceList = document.querySelector("#experience-list");
