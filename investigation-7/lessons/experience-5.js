@@ -17,8 +17,8 @@ const lesson = {
       id: "warm-up", label: "Warm-up", kind: "opening", timerSeconds: 300,
       title: "What can a water surface reveal about attractions between particles?",
       mode: "Notebook",
-      prompt: "Use your textbook page 237 sketch to explain the net pull on a surface molecule. A team tests plain water on a penny and soapy water on a dime. Why is that comparison difficult to interpret?",
-      instruction: "Propose a fairer comparison and keep the textbook annotation open for a stamp.",
+      prompt: "Use your H3 surface sketch to explain the net pull on a surface molecule. A team tests plain water on a penny and soapy water on a dime. Why is that comparison difficult to interpret?",
+      instruction: "Copy the essential question into the notebook, then write your own response to the warm-up. Have H3 Surface tension preview ready for the completion stamp.",
       reveal: "The net pull is inward toward the liquid. Use the same coin type, side, and surface condition so liquid composition is the main difference.",
     },
     {
@@ -66,11 +66,18 @@ const lesson = {
       reveal: "Water molecules' cohesive attractions help maintain a drop's shape. Detergent changes surface interactions, lowers surface tension, and can increase spreading. The water molecules remain H₂O.",
     },
     {
-      id: "surface-tension-video", label: "Video · Intermolecular forces and surface tension", kind: "video",
-      title: "Intermolecular Forces and Surface Tension",
-      mode: "Video and discussion",
-      driveVideoId: "1_AIJUj4L0NZO25KjiF_hnmK_xMoq71TL",
-      instruction: "Watch for how attractions between molecules affect a liquid’s surface. What do you predict will happen to the number of drops a coin holds when we add detergent?",
+      id: "vocab", label: "Vocabulary and revise", kind: "cards",
+      title: "Use the language of a fair investigation",
+      mode: "Notebook",
+      cards: [
+        { title: "Cohesion", text: "Attraction between particles of the same substance." },
+        { title: "Surface tension", text: "A liquid surface’s resistance to increasing its area." },
+        { title: "Controlled variable", text: "A condition kept the same to make the comparison fair." },
+        { title: "Trial", text: "One repetition of a measurement or test." },
+      ],
+      prompt: "Record the four terms and definitions. After trials, return to the paper clip prediction using measured evidence.",
+      instruction: "Write each term and definition in your notebook. Rehearse “We controlled ___ by ___” with a partner.",
+      reveal: "Cohesion applies to particles of the same substance. The changed factor is the liquid. The coin test gives indirect evidence.",
     },
     {
       id: "read", label: "Read the evidence brief", kind: "prompt", timerSeconds: 180,
@@ -110,10 +117,10 @@ const lesson = {
       instruction: "After approval, each person records the endpoint, three trials per liquid, and two controls with how they will be held constant in the notebook. Wear splash goggles and rotate the dispensing, counting, and recording roles.",
     },
     {
-      id: "trials", label: "Run and record trials", kind: "trials", timerSeconds: 1620,
+      id: "trials", label: "A4 · Investigate Surface Tension", kind: "trials", timerSeconds: 1620,
       title: "Collect three trials for each liquid",
       mode: "Lab log",
-      instruction: "Use a level tray and a clean, dry penny with the same side up. Keep drop height fixed and match drop size. Count drops held just before the first spill. Reset the coin for every trial, keep each dropper with its labeled liquid, and record three trials per liquid in your notebook.",
+      instruction: "Use matched clean, dry pennies, the same side, matched droppers and drop height. Count drops held just before first spill. Reset each trial. Record three trials per liquid in the notebook, enter class values here, then calculate the means.",
     },
     {
       id: "class-pattern", label: "Clean up and compare", kind: "prompt", timerSeconds: 300,
@@ -159,20 +166,6 @@ const lesson = {
       instruction: "Use your own measured averages or pattern, link the result to surface interactions, and name a limit or improvement. If results overlap, explain what the data allow you to conclude.",
     },
     {
-      id: "vocab", label: "Vocabulary and revise", kind: "cards",
-      title: "Use the language of a fair investigation",
-      mode: "Notebook",
-      cards: [
-        { title: "Cohesion", text: "Attraction between particles of the same substance." },
-        { title: "Surface tension", text: "A liquid surface’s resistance to increasing its area." },
-        { title: "Controlled variable", text: "A condition kept the same to make the comparison fair." },
-        { title: "Trial", text: "One repetition of a measurement or test." },
-      ],
-      prompt: "Complete the guided notes and revise your paper clip prediction using a measured comparison.",
-      instruction: "Rehearse the sentence “We controlled ___ by ___” with a partner.",
-      reveal: "Cohesion applies to particles of the same substance. The changed factor is the liquid. The coin test gives indirect evidence.",
-    },
-    {
       id: "exit", label: "Exit ticket", kind: "prompt", timerSeconds: 240,
       title: "Explain another team's measured pattern",
       mode: "Exit slip · notes closed",
@@ -180,11 +173,18 @@ const lesson = {
       instruction: "Answer on a separate exit slip using both measurements.",
     },
     {
-      id: "homework", label: "Textbook homework", kind: "prompt",
-      title: "Textbook page 249",
-      mode: "Homework · Solution Formation",
-      prompt: "Read the opening paragraph. Choose temperature, particle size, or stirring from the diagram. Write a margin note that explains how it affects dissolving speed and design a fair comparison.",
-      instruction: "Keep your note and one controlled variable ready for a stamp next class.",
+      id: "homework", label: "H4 Fair tests and means", kind: "prompt",
+      title: "H4 Fair tests and means",
+      mode: "Homework · separate practice sheet",
+      prompt: "Complete H4: read textbook p. 249, Solution Formation, and annotate one rate factor. Calculate both mean drop counts, compare the results and plan a fair crushed/cube sugar test.",
+      instruction: "Bring the completed H4 sheet for a stamp at your next regular chemistry lesson. Core lesson ends here; optional extensions follow only if time permits.",
+    },
+    {
+      id: "surface-tension-video", label: "Video · Intermolecular forces and surface tension", kind: "video",
+      title: "Intermolecular Forces and Surface Tension",
+      mode: "Video and discussion",
+      driveVideoId: "1_AIJUj4L0NZO25KjiF_hnmK_xMoq71TL",
+      instruction: "Watch for how attractions between molecules affect a liquid’s surface. What do you predict will happen to the number of drops a coin holds when we add detergent?",
     },
     {
       id: "water-ice", label: "Extension · Water and ice", kind: "visual",
@@ -225,3 +225,4 @@ const lesson = {
     },
   ],
 };
+
