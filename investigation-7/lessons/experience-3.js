@@ -2,6 +2,14 @@ const lesson = {
   id: "investigation-7-experience-3",
   unit: "Investigation 7 · Experience 3 · Jan 21 / 22",
   title: "Comparing Ionic and Molecular Compounds",
+  learningTargets: [
+    "Use conductivity or melting evidence with a supplied particle model to explain a bulk property.",
+  ],
+  objectives: [
+    "Differentiate between the representative units of molecular and ionic compounds.",
+    "Identify patterns in the location of elements making up ionic and molecular compounds on the periodic table.",
+    "Relate the properties of molecular and ionic compounds at the bulk scale to the intermolecular forces and bonds between their particles.",
+  ],
   slides: [
     {
       id: "warm-up", label: "Warm-up", kind: "opening", timerSeconds: 300,

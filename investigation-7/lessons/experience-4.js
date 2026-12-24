@@ -2,6 +2,14 @@ const lesson = {
   id: "investigation-7-experience-4",
   unit: "Investigation 7 · Experience 4 · Jan 21 / 22 continued",
   title: "Comparing Metals and Nonmetals",
+  learningTargets: [
+    "Use conductivity or melting evidence with a supplied particle model to explain a bulk property.",
+  ],
+  objectives: [
+    "Analyze data comparing metals and nonmetals and construct explanations for their differences.",
+    "Summarize defining properties of metals.",
+    "Describe how delocalized electrons give rise to metallic properties.",
+  ],
   slides: [
     {
       id: "return-to-evidence", label: "Return to the demo", kind: "opening",
@@ -50,6 +58,13 @@ const lesson = {
         { title: "Dry solid salt · ionic compound", diagram: "ionic", alt: "Fixed ions in an ionic lattice.", text: "This compound contains charged ions, but the charges cannot travel through its solid lattice." },
       ],
       instruction: "Use the supplied structure and test evidence for a specific sample. Salt is an ionic compound, and copper is a metal.",
+    },
+    {
+      id: "solid-structures-video", label: "Video · Metallic and covalent network solids", kind: "video",
+      title: "Metallic Solids and Covalent Network Solids",
+      mode: "Video and discussion",
+      driveVideoId: "1sDyrPPKWDsFvJbqGlBp9Mo1w8_GwGP6P",
+      instruction: "Compare the structures of copper, graphite, and diamond. In the copper model, what can move through the solid and carry charge?",
     },
     {
       id: "flash", label: "Whiteboard flash", kind: "prompt", timerSeconds: 60,

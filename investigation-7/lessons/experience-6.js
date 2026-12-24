@@ -2,6 +2,17 @@ const lesson = {
   id: "investigation-7-experience-6",
   unit: "Investigation 7 · Experience 6 · Jan 28 / 29 & Feb 1 / 2",
   title: "Properties of Solutions",
+  learningTargets: [
+    "Day 5 · Use a graph to predict whether all of a solute dissolves and distinguish that prediction from a comparison of dissolving speed.",
+    "Day 6 · Choose a relevant measurement or graph feature and connect it to an accurate particle model. Show the reasoning independently.",
+  ],
+  objectives: [
+    "Investigate the role of temperature and surface area in the formation of solutions.",
+    "Develop a model to explain how solutions can become supersaturated.",
+    "Construct and interpret graphs depicting solubility curves.",
+    "Use Henry’s law to discover the relationship between the solubility of a gas and pressure.",
+    "Differentiate between solutions, suspensions, and colloids.",
+  ],
   slides: [
     {
       id: "warm-up", label: "Day 5 · Warm-up", kind: "opening", timerSeconds: 300,

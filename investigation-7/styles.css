@@ -129,10 +129,35 @@ input[type="range"] { width: 100%; min-height: 43px; margin: 0; accent-color: va
   color: var(--gold);
   font-weight: 680;
 }
+.objectives-dialog {
+  width: min(850px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 10px 28px var(--shadow);
+  font-size: clamp(1rem, 1.65vw, 1.38rem);
+  line-height: 1.45;
+}
+.objectives-dialog::backdrop { background: rgb(36 21 30 / .58); }
+.objectives-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.objectives-header h2 { margin: 0; color: var(--accent); font: 700 clamp(1.55rem, 3.5vw, 2.65rem)/1.1 var(--display); }
+.objectives-header .button { font-size: 1rem; }
+.objectives-lesson { margin: 4px 0 16px; color: var(--muted); }
+.objectives-dialog h3 { margin: 0; font-size: 1em; color: var(--accent); }
+.objectives-targets { margin: 0 0 16px; padding: 10px 14px; border-radius: 7px; background: var(--accent-soft); }
+.objectives-targets p { margin: 4px 0 0; }
+.objectives-dialog ul { margin: 6px 0 0; padding-inline-start: 1.3em; }
+.objectives-dialog li + li { margin-top: 7px; }
 .topbar :focus-visible, .camera-header :focus-visible { outline-color: var(--gold); }
 @media (max-width: 900px) {
   .topbar { flex-wrap: wrap; gap: 8px 16px; }
   .top-actions { flex-wrap: wrap; }
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  .topbar:has([aria-controls="learning-objectives"]) { flex-wrap: wrap; row-gap: 8px; }
 }
 .screen-status { margin: 0; padding: 7px 24px; background: #dfefec; color: #173e3d; font-size: .94rem; }
 .expanded-view { overflow: hidden; }
@@ -357,6 +382,15 @@ body.semester-menu { --accent: #0f2854; --paper: #f3f7fa; }
 .simulation-instructions { min-width: 0; }
 .simulation-instructions .simulation-actions { margin-top: 8px; }
 .simulation-layout + .simulation-shell iframe { height: clamp(320px, 54dvh, 710px); }
+.lesson-video-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.lesson-video-player iframe {
+  display: block;
+  width: min(100%, 960px, 98dvh);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 9px;
+  background: #24151e;
+}
 @media (max-width: 760px) { .table-figure-layout { grid-template-columns: 1fr; } }
 
 .prompt-with-image.graph-practice { grid-template-columns: minmax(0, 1fr); align-items: start; }

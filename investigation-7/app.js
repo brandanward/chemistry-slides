@@ -76,6 +76,46 @@
     return node;
   }
 
+  let objectivesDialog;
+  if (lesson.objectives?.length) {
+    objectivesDialog = el("dialog", "objectives-dialog");
+    objectivesDialog.id = "learning-objectives";
+    objectivesDialog.setAttribute("aria-labelledby", "objectives-title");
+
+    const heading = el("h2", "", "Learning objectives");
+    heading.id = "objectives-title";
+    const close = button("Close", "secondary", () => objectivesDialog.close());
+    close.autofocus = true;
+    const header = el("header", "objectives-header");
+    header.append(heading, close);
+    objectivesDialog.append(header, el("p", "objectives-lesson", lesson.title));
+
+    if (lesson.learningTargets?.length) {
+      const targets = el("div", "objectives-targets");
+      targets.append(el("h3", "", lesson.learningTargets.length === 1 ? "Lesson target" : "Lesson targets"));
+      for (const target of lesson.learningTargets) targets.append(el("p", "", target));
+      objectivesDialog.append(targets, el("h3", "", "Experience objectives"));
+    }
+
+    const list = el("ul");
+    for (const objective of lesson.objectives) list.append(el("li", "", objective));
+    objectivesDialog.append(list);
+    presentation.append(objectivesDialog);
+
+    const open = el("button", "top-button", "Learning objectives");
+    open.type = "button";
+    open.setAttribute("aria-haspopup", "dialog");
+    open.setAttribute("aria-controls", objectivesDialog.id);
+    open.addEventListener("click", () => {
+      outline.open = false;
+      objectivesDialog.showModal();
+    });
+    const back = document.querySelector(".back-to-experiences");
+    if (back) back.after(open);
+    else fullscreen.before(open);
+    objectivesDialog.addEventListener("close", () => open.focus({ preventScroll: true }));
+  }
+
   function frame(slide) {
     const section = el("section", "slide");
     section.id = `screen-${slide.id}`;
@@ -627,6 +667,34 @@
     section.append(shell);
   }
 
+  function addVideo(section, slide) {
+    section.classList.add("interactive");
+    const driveUrl = `https://drive.google.com/file/d/${slide.driveVideoId}`;
+    const player = el("div", "lesson-video-player");
+    const actions = el("div", "lesson-video-actions");
+    const launch = button("Load video", "primary", () => {
+      const iframe = el("iframe");
+      iframe.title = slide.title;
+      iframe.src = `${driveUrl}/preview`;
+      iframe.allow = "fullscreen";
+      player.replaceChildren(iframe);
+      launch.hidden = true;
+      iframe.focus();
+    });
+    const external = el("a", "button secondary", "Open in Google Drive");
+    external.href = `${driveUrl}/view`;
+    external.target = "_blank";
+    external.rel = "noopener noreferrer";
+    actions.append(launch, external);
+    section.append(el("p", "instruction", slide.instruction), actions, player);
+    section.addEventListener("slidevisibility", () => {
+      if (section.hidden && launch.hidden) {
+        player.replaceChildren();
+        launch.hidden = false;
+      }
+    });
+  }
+
   function appendActivity(section, content, slide) {
     section.classList.add("interactive");
     if (slide.prompt) content.append(promptPanel(slide));
@@ -867,6 +935,7 @@
 
   const constructors = {
     live: addLive, model: addModel, phase: addPhase, simulation: addSimulation, visual: addVisual,
+    video: addVideo,
     cards: addCards, table: addTable, compression: addCompression, trials: addTrials, solubility: addSolubility,
     "pressure-factors": addPressureFactors, vocabulary: addVocabulary,
     quantity: (section, slide) => quantityTools.render(section, slide, { el, button, appendActivity }),
@@ -924,6 +993,7 @@
     if (current !== index) show(index, true);
   });
   document.addEventListener("keydown", event => {
+    if (objectivesDialog?.open) return;
     if (event.key === "Escape" && expandedView()) {
       document.body.classList.remove("expanded-view");
       screenStatus.hidden = true;

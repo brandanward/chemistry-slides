@@ -2,6 +2,14 @@ const lesson = {
   id: "investigation-7-experience-1",
   unit: "Investigation 7 · Experience 1 · Jan 11 / 12",
   title: "States of Matter",
+  learningTargets: [
+    "Model how spacing and motion differ in solids, liquids, and gases. Use the gas model to explain a pressure change.",
+  ],
+  objectives: [
+    "Investigate and describe three states of matter (solid, liquid, gas).",
+    "Develop models to explain behaviors of gases with changes in temperature, pressure, and volume.",
+    "Develop a model of intermolecular forces and use it to explain states of matter.",
+  ],
   phet: {
     name: "States of Matter",
     url: "https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_en.html",

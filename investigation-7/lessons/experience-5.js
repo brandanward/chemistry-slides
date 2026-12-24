@@ -2,6 +2,16 @@ const lesson = {
   id: "investigation-7-experience-5",
   unit: "Investigation 7 · Experience 5 · Jan 25 / 26",
   title: "Water and Aqueous Systems",
+  learningTargets: [
+    "Plan and conduct a controlled comparison, then use a pattern in data to explain surface behavior.",
+  ],
+  objectives: [
+    "Investigate the role of polarity in hydrogen bonding between water molecules.",
+    "Discover how hydrogen bonding affects surface tension, boiling point, and the formation of ice.",
+    "Develop a model that demonstrates the process of solvation within an aqueous solution.",
+    "Diagram and explain why electrolytes conduct electricity and nonelectrolytes do not.",
+    "Analyze the role of pressure in the efflorescence of hydrates.",
+  ],
   slides: [
     {
       id: "warm-up", label: "Warm-up", kind: "opening", timerSeconds: 300,
@@ -54,6 +64,13 @@ const lesson = {
       prompt: "What measurable pattern would support a difference between these two liquids?",
       instruction: "Compare the drop shapes and propose a measurement using identical clean coins. Wetting depends on both the liquid and the substrate.",
       reveal: "Water molecules' cohesive attractions help maintain a drop's shape. Detergent changes surface interactions, lowers surface tension, and can increase spreading. The water molecules remain H₂O.",
+    },
+    {
+      id: "surface-tension-video", label: "Video · Intermolecular forces and surface tension", kind: "video",
+      title: "Intermolecular Forces and Surface Tension",
+      mode: "Video and discussion",
+      driveVideoId: "1_AIJUj4L0NZO25KjiF_hnmK_xMoq71TL",
+      instruction: "Watch for how attractions between molecules affect a liquid’s surface. What do you predict will happen to the number of drops a coin holds when we add detergent?",
     },
     {
       id: "read", label: "Read the evidence brief", kind: "prompt", timerSeconds: 180,

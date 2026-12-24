@@ -2,6 +2,16 @@ const lesson = {
   id: "investigation-7-day-2",
   unit: "Investigation 7 · Experience 2 · Jan 14 / 15 & Jan 19 flex",
   title: "Heating curves & phase changes",
+  learningTargets: [
+    "Use a heating curve and a particle model to explain changes in motion and arrangement during a phase change.",
+  ],
+  objectives: [
+    "Describe how variations in kinetic energy among particles result in constant evaporation and condensation, even without heating or cooling.",
+    "Summarize the mechanisms by which gas bubbles in a heated liquid exert enough pressure to break free of the surface, resulting in boiling.",
+    "Relate the melting point of different solids to the strength of intermolecular forces or bonds between their particles, and apply that understanding to predict the bond energy of a compound with a known melting point.",
+    "Relate the weakness of intermolecular forces between particles of a substance to the ability of that substance to sublimate at STP.",
+    "Interpret phase diagrams to determine the state of water at various pressure and temperature points, and apply that understanding to predict the state of carbon dioxide at STP based on its phase diagram.",
+  ],
   essentialQuestion: "How can a substance gain energy while its temperature stays the same?",
   periods: ["Practice", "1A", "1B", "2A", "3A", "3B"],
   // The simplified classroom model matches the axes and parts of the student packet.
@@ -50,6 +60,13 @@ const lesson = {
       prompt: "Draw both snapshots with the same number and size of water molecules. What happens to average kinetic energy, arrangement, and interactions?",
       instruction: "Keep the particle count and temperature consistent in your notebook sketches.",
       reveal: "Both snapshots are near 0°C. Average kinetic energy stays approximately constant. Added energy changes the arrangement and intermolecular interactions as more of the sample melts.",
+    },
+    {
+      id: "phase-transitions-video", label: "Video · Phase transitions and particle motion", kind: "video",
+      title: "Phase Transitions and Particle Motion",
+      mode: "Video and discussion",
+      driveVideoId: "1C7cbm0doARkHjM0iubApXoRVE4guGl5U",
+      instruction: "Watch for changes in how particles move or are arranged. Which part of our heating curve can the particle model help explain?",
     },
     {
       id: "plateau-evidence", label: "Read the evidence brief", kind: "prompt",
