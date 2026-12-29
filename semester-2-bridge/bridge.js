@@ -263,6 +263,69 @@
       drawDipoles],
   };
 
+  function compareStructures(section) {
+    const compounds = [
+      {
+        name: "Dimethyl ether",
+        atoms: [["C", 140, 94], ["O", 240, 60], ["C", 340, 94],
+          ["H", 80, 105], ["H", 122, 40], ["H", 150, 149], ["H", 400, 105], ["H", 358, 40], ["H", 330, 149]],
+        bonds: [[0, 1], [1, 2], [0, 3], [0, 4], [0, 5], [2, 6], [2, 7], [2, 8]],
+        focus: [[0, 1], [1, 2]],
+        label: "Dimethyl ether, CH₃OCH₃, with all atoms and single bonds shown.",
+        explanation: "C–O–C. Both of oxygen’s bonds go to carbon.",
+      },
+      {
+        name: "Ethanol",
+        atoms: [["C", 118, 94], ["C", 220, 94], ["O", 306, 60], ["H", 366, 88],
+          ["H", 62, 109], ["H", 105, 40], ["H", 135, 148], ["H", 211, 41], ["H", 222, 152]],
+        bonds: [[0, 1], [1, 2], [2, 3], [0, 4], [0, 5], [0, 6], [1, 7], [1, 8]],
+        focus: [[2, 3]],
+        label: "Ethanol, CH₃CH₂OH, with all atoms and single bonds shown.",
+        explanation: "O–H. The hydrogen attached to oxygen can take part in hydrogen bonding.",
+      },
+    ];
+    const answer = section.querySelector(".reveal-answer");
+    const toggle = section.querySelector(".reveal-wrap button");
+    const grid = element("div", "lesson-card-grid bridge-compounds");
+    const gold = "#edb94f";
+
+    for (const compound of compounds) {
+      const figure = element("figure", "graph-card");
+      const caption = element("p", "bridge-compound-caption", compound.explanation);
+      const positions = compound.atoms.map(([, x, y]) => [x, y]);
+      const draw = ctx => {
+        if (!answer.hidden) {
+          ctx.lineCap = "round";
+          for (const [a, b] of compound.focus) line(ctx, positions[a], positions[b], gold, 16);
+          for (const index of new Set(compound.focus.flat())) {
+            const [x, y] = positions[index];
+            ctx.beginPath();
+            ctx.arc(x, y, compound.atoms[index][0] === "H" ? 18 : 25, 0, Math.PI * 2);
+            ctx.fillStyle = gold;
+            ctx.fill();
+          }
+          ctx.lineCap = "butt";
+        }
+        for (const [a, b] of compound.bonds) line(ctx, positions[a], positions[b], ink);
+        for (const [index, [symbol]] of compound.atoms.entries()) {
+          const fill = { C: "#463c56", O: oxygen, H: hydrogen }[symbol];
+          atom(ctx, positions[index], symbol === "H" ? 12 : 18, fill, symbol);
+        }
+      };
+      const { canvas, paint } = diagram(section, compound.label, 174, draw);
+      const update = () => {
+        caption.hidden = answer.hidden;
+        canvas.setAttribute("aria-label", answer.hidden ? compound.label : `${compound.label} ${compound.explanation}`);
+        paint();
+      };
+      figure.append(element("figcaption", "", compound.name), canvas, caption);
+      grid.append(figure);
+      toggle.addEventListener("click", update);
+      update();
+    }
+    return grid;
+  }
+
   function slider(section, name, initial) {
     const control = element("div", "slider-block");
     const id = `${section.id}-slider`;
@@ -518,6 +581,7 @@
 
     if (slide.demo) extra.append(streamModel(section));
     if (slide.table) extra.append(table(slide.table));
+    if (slide.structureComparison) extra.append(compareStructures(section));
     if (slide.note) extra.append(element("p", "instruction", slide.note));
     if (slide.questions) {
       const checks = element("div", "bridge-checks");

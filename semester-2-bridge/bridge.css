@@ -83,6 +83,10 @@
   border-radius: 7px;
 }
 .bridge-extra .graph-card .bridge-canvas { max-width: 460px; }
+.bridge-compounds .bridge-compound-caption {
+  border-left: 4px solid var(--gold);
+  padding-inline-start: 8px;
+}
 .bridge-model { width: min(100%, 535px); }
 .bridge-model .slider-block { margin: 9px 0 0; }
 .bridge-model .instruction { margin: 6px 0 9px; font-size: .98rem; }
