@@ -90,18 +90,72 @@
     if (label) text(ctx, label, ...point, fill === hydrogen ? ink : "#fff");
   }
 
-  function water(ctx, x, y, scale = 1, label = true) {
+  function water(ctx, x, y, scale = 1, label = true, angle = 0) {
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(scale, scale);
+    const sin = Math.sin(angle);
+    const cos = Math.cos(angle);
+    const rotate = (x, y) => [x * cos - y * sin, x * sin + y * cos];
     for (const offset of [-38, 38]) {
-      line(ctx, [0, 0], [33, offset], ink);
-      atom(ctx, [33, offset], 12, hydrogen, label ? "H" : "");
-      if (label) text(ctx, "δ+", 55, offset + Math.sign(offset) * 8);
+      const position = rotate(33, offset);
+      line(ctx, [0, 0], position, ink);
+      atom(ctx, position, 12, hydrogen, label ? "H" : "");
+      if (label) text(ctx, "δ+", ...rotate(55, offset + Math.sign(offset) * 8));
     }
     atom(ctx, [0, 0], 18, oxygen, label ? "O" : "");
-    if (label) text(ctx, "δ−", -27, -22);
+    if (label) text(ctx, "δ−", ...rotate(-27, -22));
     ctx.restore();
+  }
+
+  function drawBalloon(ctx, x, y, charged) {
+    ctx.fillStyle = "#f0dae5";
+    ctx.strokeStyle = bridgeAccent;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, y, 47, 53, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    line(ctx, [x - 5, y + 58], [x + 5, y + 58], bridgeAccent, 3);
+    if (charged) {
+      for (const [dx, dy] of [[-17, -26], [16, -19], [-25, 0], [4, 8], [-15, 30], [22, 27]]) {
+        text(ctx, "−", x + dx, y + dy, bridgeAccent, 23);
+      }
+    }
+  }
+
+  function drawNearCharge(ctx, showNeighbors = false) {
+    drawBalloon(ctx, 390, 78, true);
+    if (showNeighbors) {
+      water(ctx, 102, 48, 0.69, true, 0.12);
+      water(ctx, 150, 129, 0.69, true, -0.16);
+      water(ctx, 250, 84, 0.98);
+    } else {
+      water(ctx, 205, 81);
+      line(ctx, [267, 81], [323, 81], attraction, 3);
+      line(ctx, [314, 74], [323, 81], attraction, 3);
+      line(ctx, [314, 88], [323, 81], attraction, 3);
+    }
+  }
+
+  function drawStream(ctx, bend, charged) {
+    // The faucet, flow rate and balloon position are the same in both trials.
+    ctx.fillStyle = "#5c6574";
+    ctx.fillRect(88, 19, 90, 15);
+    ctx.fillRect(160, 29, 18, 16);
+    drawBalloon(ctx, 316, 101, charged);
+
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(169, 46);
+    ctx.bezierCurveTo(169, 90, 169 + bend * 32, 134, 169 + bend * 71, 181);
+    ctx.lineWidth = 9;
+    ctx.strokeStyle = "#24789b";
+    ctx.stroke();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#91d1e6";
+    ctx.stroke();
+    ctx.lineCap = "butt";
   }
 
   function drawPair(ctx, distance) {
@@ -184,6 +238,8 @@
   const diagrams = {
     water: ["Bent water molecule. Two solid bonds join partially negative oxygen to partially positive hydrogens.",
       ctx => water(ctx, 215, 80)],
+    nearCharge: ["Water molecule next to a negatively charged balloon. Both hydrogens are δ+ and face the balloon. Oxygen is δ− and faces away.",
+      ctx => drawNearCharge(ctx)],
     pair: ["Two water molecules. A dotted hydrogen bond runs from a hydrogen on one molecule to the oxygen of the other.",
       ctx => drawPair(ctx, 15)],
     methane: ["One carbon with four covalently bonded hydrogens in a tetrahedral arrangement.", drawMethane],
@@ -316,23 +372,96 @@
     syncMotion();
   }
 
-  function providedResults() {
+  function streamModel(section) {
     const details = element("details", "source-reference bridge-demo");
-    details.append(element("summary", "", "Show provided results after you predict"));
-    const grid = element("div", "lesson-card-grid");
-    for (const [name, result, sinks] of [
-      ["Clean water added (control)", "The clip usually stays at the surface.", false],
-      ["Soap added", "The clip often moves or sinks.", true],
-    ]) {
-      const card = element("section", "lesson-card");
-      const cup = element("div", sinks ? "bridge-cup sinks" : "bridge-cup");
-      cup.setAttribute("aria-hidden", "true");
-      cup.append(element("span", "bridge-paperclip"));
-      card.append(element("h2", "", name), cup, element("p", "", result));
-      grid.append(card);
+    const trials = element("fieldset", "bridge-stream-trials");
+    trials.append(element("legend", "", "Compare both trials"));
+    const options = ["Before charging (control)", "After rubbing with cloth (charged)"].map((name, index) => {
+      const label = element("label", "check-option");
+      const input = element("input");
+      Object.assign(input, { type: "radio", name: `${section.id}-charge`, checked: index === 0 });
+      label.append(input, document.createTextNode(name));
+      trials.append(label);
+      return input;
+    });
+    const result = element("p", "bridge-model-status");
+    result.setAttribute("role", "status");
+    const pane = element("div", "controls-card bridge-stream-panel");
+    const controls = element("div", "bridge-stream-controls");
+    let bend = 0;
+    let frame = 0;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const { canvas, paint } = diagram(section, "", 195, ctx => drawStream(ctx, bend, options[1].checked));
+
+    function update() {
+      cancelAnimationFrame(frame);
+      const charged = options[1].checked;
+      const target = Number(charged);
+      result.textContent = charged ? "Expected result: the stream bends toward the object." :
+        "Expected result: little or no deflection.";
+      canvas.setAttribute("aria-label", charged ?
+        "A thin water stream bends toward the negatively charged balloon without touching it." :
+        "A thin stream of water falls nearly straight beside the uncharged balloon.");
+
+      if (section.hidden || canvas.hidden || document.hidden || !details.open || reducedMotion.matches || bend === target) {
+        bend = target;
+        paint();
+        return;
+      }
+
+      const start = performance.now();
+      const initial = bend;
+      function animate(now) {
+        const progress = Math.max(0, Math.min(1, (now - start) / 500));
+        bend = initial + (target - initial) * progress;
+        paint();
+        if (progress < 1) frame = requestAnimationFrame(animate);
+      }
+      frame = requestAnimationFrame(animate);
     }
-    details.append(grid, element("p", "instruction",
-      "Label these as “provided results” in your notebook. If you saw the demo, record what actually happened."));
+
+    const particles = element("figure", "bridge-demo-particles");
+    particles.id = `${section.id}-particles`;
+    const particleView = diagram(section,
+      "Three intact water molecules near a negative balloon. Their δ+ hydrogen ends tend to face the balloon and their δ− oxygen ends tend to face away.",
+      177, ctx => drawNearCharge(ctx, true));
+    particles.append(particleView.canvas, element("figcaption", "instruction",
+      "Charged trial at the particle level. The δ+ hydrogen ends tend to face the object across a gap. The δ− oxygen ends tend to face away. No new covalent bonds form."));
+
+    function showParticles(show) {
+      particles.hidden = !show;
+      canvas.hidden = show;
+      particleToggle.setAttribute("aria-expanded", String(show));
+      particleToggle.textContent = show ? "Show water stream" : "Show charged particle view";
+      if (show) particleView.paint();
+    }
+    const particleToggle = button("Show charged particle view", () => {
+      const show = particles.hidden;
+      if (show) options[1].checked = true;
+      showParticles(show);
+      update();
+    });
+    particleToggle.setAttribute("aria-controls", particles.id);
+    showParticles(false);
+
+    for (const option of options) option.addEventListener("change", () => {
+      showParticles(false);
+      update();
+    });
+    details.addEventListener("toggle", update);
+    reducedMotion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    section.addEventListener("slidevisibility", () => {
+      if (section.hidden) update();
+    });
+    controls.append(trials, result, particleToggle);
+    pane.append(canvas, particles, controls);
+    details.append(element("summary", "", "Open provided-result model after you predict"), pane,
+      element("p", "instruction bridge-observation",
+        "Both trials use the same object, stream and starting distance. Keep a gap between the object and the water."),
+      element("p", "instruction bridge-observation",
+        "Record what you actually saw if you watched the live demo. If you use this model instead, label both entries “provided result.”"));
+    update();
     return details;
   }
 
@@ -373,7 +502,7 @@
       extra.append(grid);
     }
 
-    if (slide.demo) extra.append(providedResults());
+    if (slide.demo) extra.append(streamModel(section));
     if (slide.table) extra.append(table(slide.table));
     if (slide.note) extra.append(element("p", "instruction", slide.note));
     if (slide.questions) {

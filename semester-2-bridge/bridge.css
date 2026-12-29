@@ -78,30 +78,23 @@
 .bridge-strength legend { font-weight: 690; }
 .bridge-strength .check-option { min-height: 44px; margin: 0; }
 
-.bridge-demo .lesson-card-grid { margin: 10px 0; }
-.bridge-cup {
-  position: relative;
-  width: 125px;
-  height: 64px;
-  margin: 8px auto;
-  border: 2px solid #68849b;
-  border-top: 0;
-  border-radius: 0 0 9px 9px;
-  background: linear-gradient(var(--white) 26%, #c4e2ed 26%);
+.bridge-stream-panel {
+  display: grid;
+  gap: 8px 16px;
+  margin: 10px 0;
+  align-items: start;
 }
-.bridge-paperclip {
-  position: absolute;
-  top: 11px;
-  left: 40%;
-  width: 36px;
-  height: 9px;
-  border: 2px solid #4d5362;
-  border-radius: 6px;
-  transform: rotate(-4deg);
-}
-.sinks .bridge-paperclip { top: 50px; }
+.bridge-stream-panel .bridge-canvas { margin: 0; max-width: 500px; }
+.bridge-stream-trials { min-width: 0; padding: 0; margin: 0; border: 0; }
+.bridge-stream-trials legend { font-weight: 690; }
+.bridge-stream-trials .check-option { display: flex; min-height: 44px; margin: 0; }
+.bridge-stream-controls .button { margin-top: 8px; }
+.bridge-observation { max-width: none; margin-top: 8px; }
+.bridge-demo-particles { margin: 0; }
+.bridge-demo-particles figcaption { margin-top: 6px; }
 
 @media (min-width: 850px) {
+  .bridge-stream-panel { grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr); }
   .bridge-model-slide .prompt-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
