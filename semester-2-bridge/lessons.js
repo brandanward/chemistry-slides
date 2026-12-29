@@ -25,7 +25,7 @@ const lesson = (() => {
       prompt: "Predict how a thin stream of water will respond when a charged balloon or comb is brought near it without touching. Explain.",
       instruction: "Write your prediction first. Record both trials on p. 1: before charging (control) and after rubbing to charge. What does the result tell you about electrical attraction? Did a new covalent bond form?",
       demo: true,
-      reveal: "Near a negative object, the δ+ hydrogen ends of water molecules tend to face it. The electric field is stronger closer to the object, so the pull on the nearer δ+ end can outweigh the push on the farther δ− end. The field can also shift electron clouds slightly, which is called polarization. This attraction acts across a gap, and no new covalent bonds form. Nonpolar materials can also polarize, so deflection alone cannot establish water’s polarity or demonstrate hydrogen bonding.",
+      reveal: "Near a negative object, the δ+ hydrogen ends of water molecules tend to face it. The electric field is stronger closer to the object, so the pull on the nearer δ+ end can outweigh the push on the farther δ− end. The field can also shift electron clouds slightly, which is called polarization. This attraction acts across a gap, and no new covalent bonds form. Deflection alone cannot establish water’s polarity or demonstrate hydrogen bonding.",
     },
     {
       title: "Inside and between molecules",
@@ -75,7 +75,7 @@ const lesson = (() => {
       title: "Classify the attractions",
       mode: "Independent practice · Notebook p. 3",
       prompt: "D = London dispersion. P = dipole–dipole. H = hydrogen bonding, a special kind of dipole attraction.",
-      instruction: "In all six rows, check every attraction present and write the most specific type. Explain why NH₃ can hydrogen bond with itself while pure CH₃Cl cannot.",
+      instruction: "Use textbook pp. 179–183 (Intermolecular Attractions) to classify the six substances below. For each row on notebook p. 3, check every attraction present and write the most specific type. Explain why NH₃ can hydrogen bond with itself while pure CH₃Cl cannot.",
       timerSeconds: 720,
       table: {
         headers: ["Substance", "Structure / polarity"],
@@ -123,7 +123,7 @@ const lesson = (() => {
       title: "Exit ticket and homework",
       mode: "Finish · Notebook p. 3",
       prompt: "A student says, “When two water molecules pull apart, the O–H bonds break.” Explain why this is incorrect. Include a labeled sketch or two sentences.",
-      instruction: "Complete the exit ticket independently on p. 3. Check that your notebook work is complete, then begin H0A.",
+      instruction: "Complete the exit ticket independently on p. 3. Check that your notebook work is complete, then begin the homework below.",
       timerSeconds: 420,
       cards: [
         ["Homework", "Read and annotate textbook pp. 179–183. Make two annotations about important ideas and write one question. In your notebook or on paper, explain why pure NH₃ and CH₄ have different attractions. Bring the notes and explanation for the next completion stamp."],
