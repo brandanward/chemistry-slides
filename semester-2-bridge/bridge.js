@@ -567,7 +567,8 @@
   let touchStart;
   deck.addEventListener("touchstart", event => {
     const interactive = event.target.closest("button, a, summary, label, input, select, fieldset, canvas, table");
-    const touch = event.touches.length === 1 && !interactive && !outline.open ? event.changedTouches[0] : null;
+    const touch = event.touches.length === 1 && !interactive && !outline.open &&
+      !deck.classList.contains("ink-enabled") ? event.changedTouches[0] : null;
     touchStart = touch && { x: touch.clientX, y: touch.clientY };
   }, { passive: true });
   deck.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
