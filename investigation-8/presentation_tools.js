@@ -100,6 +100,19 @@
     return layer;
   }
 
+  // Share stroke coordinates with the same-origin classroom display.
+  window.wardInk = {
+    read(slide) {
+      return layers.get(slide)?.strokes || [];
+    },
+    show(slide, strokes) {
+      if (!strokes.length && !layers.has(slide)) return;
+      const layer = getLayer(slide);
+      layer.strokes = strokes;
+      redraw(layer);
+    },
+  };
+
   function pointOnCanvas(event, canvas) {
     const rect = canvas.getBoundingClientRect();
     const headerTop = canvas.parentElement.querySelector(".slide-header").getBoundingClientRect().top;
