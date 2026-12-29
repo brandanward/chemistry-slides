@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#741b47">
+  <meta name="theme-color" content="#f3f4f6">
   <title>Classroom Presenter · Ward Chemistry</title>
   <link rel="stylesheet" href="../investigation-7/styles.css">
-  <link rel="stylesheet" href="present.css">
+  <link rel="stylesheet" href="present.css?v=resume">
   <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"
     integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu"
     crossorigin="anonymous"></script>
   <script defer src="lesson-sync.js"></script>
-  <script defer src="present.js"></script>
+  <script defer src="present.js?v=resume"></script>
 </head>
 <body>
   <main id="setup" class="experience-menu">
@@ -44,6 +44,7 @@
       </div>
     </form>
     <p id="status" role="status"></p>
+    <button type="button" class="button secondary" id="forget-session" hidden>Forget saved pairing</button>
     <a href="./" id="return" hidden>Choose a mode</a>
   </main>
   <header id="present-toolbar" class="topbar" hidden>
@@ -58,6 +59,7 @@
       <img id="audience-photo" alt="Classroom demonstration photo" hidden>
     </div>
   </div>
+  <p id="board-status" role="status" hidden></p>
   <div id="display-tools" class="present-actions" hidden>
     <button class="button secondary" id="zoom" type="button">Full screen</button>
     <button class="button secondary" id="unpair" type="button">End session</button>
