@@ -1,3 +1,17 @@
+:root {
+  --accent: #351c75;
+  --accent-hover: #2b165d;
+  --accent-soft: #eee8f9;
+  --accent-soft-hover: #e6dcf5;
+  --accent-border: #ad9bc9;
+  --on-accent-muted: #e9dff8;
+  --line: #ded4ec;
+  --field-line: #a794bc;
+  --paper: #faf7fd;
+  --focus: #6545a0;
+  --shadow: #351c7531;
+}
+
 .bridge-menu > .instruction { margin-bottom: 20px; }
 .bridge-menu .experience-card p { margin: 10px 0 0; }
 

@@ -55,7 +55,7 @@
   }
 
   const ink = "#30242d";
-  const bridgeAccent = "#741b47";
+  const bridgeAccent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
   const oxygen = "#a33c59";
   const hydrogen = "#f8efe9";
   const attraction = "#21695f";
@@ -109,7 +109,7 @@
   }
 
   function drawBalloon(ctx, x, y, charged) {
-    ctx.fillStyle = "#f0dae5";
+    ctx.fillStyle = "#eae2f5";
     ctx.strokeStyle = bridgeAccent;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -172,12 +172,26 @@
 
   function drawMethane(ctx) {
     const center = [240, 80];
-    const positions = [[198, 40], [282, 40], [194, 125], [286, 125]];
-    positions.forEach((position, index) => {
-      const dash = index === 1 ? [3, 4] : [];
-      line(ctx, center, position, ink, index === 2 ? 7 : 3, dash);
-      atom(ctx, position, 13, hydrogen, "H");
-    });
+    const planar = [[198, 40], [282, 40]];
+    const front = [188, 128];
+    const back = [292, 128];
+    for (const hydrogenPosition of planar) line(ctx, center, hydrogenPosition, ink, 3);
+
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    ctx.moveTo(...center);
+    ctx.lineTo(front[0] - 8, front[1] - 8);
+    ctx.lineTo(front[0] + 8, front[1] + 8);
+    ctx.closePath();
+    ctx.fill();
+
+    for (const progress of [0.3, 0.42, 0.54, 0.66, 0.78, 0.9]) {
+      const x = center[0] + (back[0] - center[0]) * progress;
+      const y = center[1] + (back[1] - center[1]) * progress;
+      const half = 9 * progress;
+      line(ctx, [x - half, y + half], [x + half, y - half], ink, 2);
+    }
+    for (const position of [...planar, front, back]) atom(ctx, position, 13, hydrogen, "H");
     atom(ctx, center, 19, "#463c56", "C");
   }
 
@@ -242,7 +256,7 @@
       ctx => drawNearCharge(ctx)],
     pair: ["Two water molecules. A dotted hydrogen bond runs from a hydrogen on one molecule to the oxygen of the other.",
       ctx => drawPair(ctx, 15)],
-    methane: ["One carbon with four covalently bonded hydrogens in a tetrahedral arrangement.", drawMethane],
+    methane: ["Tetrahedral methane. Two C–H bonds lie in the page. A solid wedge points toward the viewer and a hashed wedge points away.", drawMethane],
     dispersion: ["A temporary dipole induces a dipole in its neighbor. Opposite partial charges face each other.",
       drawDispersion],
     dipoles: ["Two HCl molecules. The negative chlorine end of one faces the positive hydrogen end of the other.",

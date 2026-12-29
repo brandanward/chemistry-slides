@@ -17,7 +17,6 @@ const lesson = (() => {
       mode: "Essential question · Notebook p. 1",
       prompt: "How do attractions between molecules differ from the bonds within molecules?",
       instruction: "Copy the essential question. Then predict what holds the H and O atoms together in one water molecule and what might hold neighboring water molecules near each other.",
-      timerSeconds: 300,
       reveal: "A covalent bond joins H and O within a water molecule. An intermolecular attraction helps keep separate water molecules near each other.",
     },
     {
@@ -25,7 +24,6 @@ const lesson = (() => {
       mode: "Phenomenon · Notebook p. 1",
       prompt: "Predict how a thin stream of water will respond when a charged balloon or comb is brought near it without touching. Explain.",
       instruction: "Write your prediction first. Record both trials on p. 1: before charging (control) and after rubbing to charge. What does the result tell you about electrical attraction? Did a new covalent bond form?",
-      timerSeconds: 420,
       demo: true,
       reveal: "Near a negative object, the δ+ hydrogen ends of water molecules tend to face it. The electric field is stronger closer to the object, so the pull on the nearer δ+ end can outweigh the push on the farther δ− end. The field can also shift electron clouds slightly, which is called polarization. This attraction acts across a gap, and no new covalent bonds form. Nonpolar materials can also polarize, so deflection alone cannot establish water’s polarity or demonstrate hydrogen bonding.",
     },
@@ -43,11 +41,11 @@ const lesson = (() => {
     {
       title: "Polar and nonpolar molecules",
       mode: "Polarity · Notebook p. 1",
-      prompt: "The shape of a molecule matters when its bonds share electrons unequally.",
+      prompt: "Compare the bonded atoms’ electronegativities on the Pauling scale, then look at the whole molecule’s shape.",
       instruction: "Explain the difference between a polar and a nonpolar molecule. Use the water and methane models here to check your answer on p. 1.",
       diagrams: [
-        ["Polar water (H₂O)", "water", "Unequal sharing and the bent shape give water a permanent dipole. The δ symbols mark partial charges."],
-        ["Nonpolar methane (CH₄)", "methane", "Methane’s four C–H bonds point toward the corners of a tetrahedron. Their small dipoles cancel."],
+        ["Polar water (H₂O)", "water", "O = 3.44, H = 2.20. The O–H difference is 1.24, so oxygen draws the shared electrons closer. The two bond dipoles do not cancel because water is bent."],
+        ["Nonpolar methane (CH₄)", "methane", "C = 2.55, H = 2.20. The C–H difference is 0.35. Methane’s four small bond dipoles cancel because its shape is symmetrical. The solid wedge points toward you, and the hashed wedge points away."],
       ],
       reveal: "Polar molecules have a permanent overall separation of charge. Nonpolar molecules have no permanent overall dipole. Both can attract other molecules.",
     },
@@ -55,7 +53,7 @@ const lesson = (() => {
       title: "Five terms for your notebook",
       mode: "Vocabulary · Notebook p. 2",
       prompt: "Molecules can have more than one type of intermolecular attraction.",
-      instruction: "Write all five terms and define each in your own words. Include an example or identifying feature for each term.",
+      instruction: "Write all five terms and define each in your own words. Include an example or identifying feature for each term. For more information, see textbook pp. 179–183 (Intermolecular Attractions).",
       timerSeconds: 720,
       cards: [
         ["Intermolecular attraction", "An electrical attraction between separate molecules, such as neighboring water molecules."],
@@ -128,7 +126,7 @@ const lesson = (() => {
       instruction: "Complete the exit ticket independently on p. 3. Check that your notebook work is complete, then begin H0A.",
       timerSeconds: 420,
       cards: [
-        ["Homework H0A", "Read and annotate textbook pp. 179–183. Make two annotations about important ideas and write one question. In your notebook or on paper, explain why pure NH₃ and CH₄ have different attractions. Bring the notes and explanation for the next completion stamp."],
+        ["Homework", "Read and annotate textbook pp. 179–183. Make two annotations about important ideas and write one question. In your notebook or on paper, explain why pure NH₃ and CH₄ have different attractions. Bring the notes and explanation for the next completion stamp."],
         ["Optional extension", "Predict whether pure HF and pure CH₃F can form hydrogen bonds between their own molecules. Identify the atom bonded directly to H in each and justify your predictions."],
       ],
       next: ["Open Day 2", "lesson.html?day=2"],
